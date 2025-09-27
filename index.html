@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Surprise Journey</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+    #container {
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease;
+    }
+    h1, p {
+      margin: 15px 0;
+    }
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #ff477e;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff1f5a;
+    }
+    img, video {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+    audio {
+      margin-top: 20px;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(20px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+    .hearts {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 4s linear infinite;
+    }
+    @keyframes floatUp {
+      from {transform: translateY(100vh) scale(0.5); opacity: 1;}
+      to {transform: translateY(-10vh) scale(1.2); opacity: 0;}
+    }
+    .confetti {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1000;
+    }
+    .piece {
+      width: 10px; height: 10px;
+      background: red;
+      position: absolute;
+      animation: fall 4s linear infinite;
+    }
+    @keyframes fall {
+      from {transform: translateY(-10vh) rotate(0);}
+      to {transform: translateY(110vh) rotate(720deg);}
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1>💖 Something for You 💖</h1>
+    <div id="content">Click the button to start!</div>
+    <button onclick="nextStep()">Next</button>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const steps = [
+      { type: "image", src: "one.jpg", text: "Hey Zainab ,Crazy how we met randomly on Instagram… and suddenly, you became my favorite notification of the day" },
+      { type: "image", src: "two.jpg", text: "YYou know, you get angry over the smallest things 😂… but I still can’t help falling harder for you every single time" },
+      { type: "image", src: "three.jpg", text: "Those eyes of yours… they stop me in my tracks every single time.”" },
+      { type: "image", src: "four.jpg", text: "I know being away from your mom is tough, and engineering is even tougher… but your strength amazes me every day." },
+      { type: "image", src: "five.jpg", text: "Even when you’re frustrated or angry, I just want to be there for you — to make you smile, to support you, to love you" },
+      { type: "image", src: "six.jpg", text: "So here I am… asking if you’ll let me love you forever. 💍❤️" },
+      { type: "final", text: "be mine , and never cry !!!!!" }
+    ];
+
+    let currentStep = -1;
+    const contentDiv = document.getElementById("content");
+
+    function nextStep() {
+      currentStep++;
+      if (currentStep >= steps.length) {
+        currentStep = steps.length - 1;
+        return;
+      }
+      const step = steps[currentStep];
+      contentDiv.innerHTML = "";
+
+      if (step.type === "image") {
+        contentDiv.innerHTML = `<p>${step.text}</p><img height="250px" src="${step.src}" alt="Step Image">`;
+        spawnHearts();
+      } 
+      else if (step.type === "audio") {
+        contentDiv.innerHTML = `<p>${step.text}</p><audio controls autoplay><source src="${step.src}" type="audio/mpeg"></audio>`;
+      } 
+      else if (step.type === "video") {
+        contentDiv.innerHTML = `<p>${step.text}</p><video controls autoplay><source src="${step.src}" type="video/mp4"></video>`;
+      } 
+      else if (step.type === "final") {
+        contentDiv.innerHTML = `<h2>${step.text}</h2><h1 style="color:#ff1f5a;">I LOVE YOU Zainab (Umm e Huda) ❤️</h1>`;
+        launchConfetti();
+      }
+    }
+
+    function spawnHearts() {
+      const heartsDiv = document.getElementById("hearts");
+      for (let i = 0; i < 5; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        heart.innerHTML = "💖";
+        heartsDiv.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+
+    function launchConfetti() {
+      const confettiDiv = document.getElementById("confetti");
+      for (let i = 0; i < 50; i++) {
+        const piece = document.createElement("div");
+        piece.className = "piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = getRandomColor();
+        piece.style.animationDuration = (2 + Math.random() * 3) + "s";
+        confettiDiv.appendChild(piece);
+        setTimeout(() => piece.remove(), 4000);
+      }
+    }
+
+    function getRandomColor() {
+      const colors = ["#ff477e", "#ff9a9e", "#fad0c4", "#fbc531", "#9c88ff"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
